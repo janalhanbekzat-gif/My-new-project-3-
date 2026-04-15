@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Басты бет - Жеке портфолио</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="lamp-container" id="lampContainer">
+        <div class="lamp-wire"></div>
+        <div class="lamp-body" id="lamp">
+            <div class="lamp-switch" id="pull-chain"></div>
+        </div>
+    </div>
+
+    <div id="dark-overlay"></div>
+
+    <header class="site-header">
+        <div class="logo">MyPortfolio</div>
+        <nav class="menu">
+            <a href="index.html">Басты бет</a>
+            <a href="blog.html">Блог</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <section class="card">
+            <div class="card-left">
+                <h1>Жаналхан Бекзат</h1>
+                <p class="role">Болашақ IT маманы | Web әзірлеуші</p>
+                <p class="desc">
+                    Мен веб-бағдарламалауды үйреніп жүрген студентпін. 
+                    HTML, CSS, JavaScript және Python бағыттарында білімімді жетілдіріп, 
+                    болашақта мықты IT маманы болуды мақсат етемін.
+                </p>
+
+                <div class="actions">
+                    <a class="btn" href="blog.html">Блогымды көру</a>
+                    <a class="btn outline" href="#contacts">Байланыс</a>
+                </div>
+            </div>
+
+            <div class="card-right">
+                <div class="avatar">
+                    <img src="images/myphoto.jpeg" alt="Менің суретім">
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2>Мен туралы</h2>
+            <p>
+                Мен қазіргі таңда университетте оқимын және веб-бағдарламалауға ерекше қызығамын.
+                Жаңа технологияларды үйренуді, сайттар жасауды және өз жобаларымды дамытуды ұнатамын.
+                Әр күні өзімді жетілдіруге тырысамын, себебі IT саласы үздіксіз дамуды талап етеді.
+            </p>
+        </section>
+
+        <section class="skills">
+            <h2>Менің дағдыларым</h2>
+            <div class="skill-list">
+                <div class="skill">HTML5</div>
+                <div class="skill">CSS3</div>
+                <div class="skill">JavaScript</div>
+                <div class="skill">Python</div>
+                <div class="skill">Canva</div>
+                <div class="skill">VS Code</div>
+            </div>
+        </section>
+
+        <section class="projects-section">
+            <h2>Жобаларым</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Жеке портфолио</h3>
+                    <p>Өзім туралы ақпарат, дағдылар және байланыс бөлімдері бар жеке сайт.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Блог беті</h3>
+                    <p>Оқу, даму және веб-бағдарламалау туралы мақалалар жазатын жеке блог.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Болашақ жобалар</h3>
+                    <p>Алдағы уақытта JavaScript пен Python арқылы күрделірек жобалар жасағым келеді.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calendar-section">
+            <div class="cal-box cal-title">
+                <h3>Наурыз айының күнтізбесі</h3>
+            </div>
+
+            <div class="cal-box cal-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Дс</th>
+                            <th>Сс</th>
+                            <th>Ср</th>
+                            <th>Бс</th>
+                            <th>Жм</th>
+                            <th>Сн</th>
+                            <th>Жс</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td class="sunday" onclick="showInfo('sunday')">1</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td>7</td>
+                            <td class="holiday" onclick="showInfo('march8')">8</td>
+                        </tr>
+                        <tr>
+                            <td class="holiday" onclick="showInfo('march9')">9</td>
+                            <td>10</td>
+                            <td>11</td>
+                            <td>12</td>
+                            <td>13</td>
+                            <td>14</td>
+                            <td class="sunday" onclick="showInfo('sunday')">15</td>
+                        </tr>
+                        <tr>
+                            <td>16</td>
+                            <td>17</td>
+                            <td>18</td>
+                            <td>19</td>
+                            <td>20</td>
+                            <td>21</td>
+                            <td class="holiday" onclick="showInfo('march22')">22</td>
+                        </tr>
+                        <tr>
+                            <td class="holiday" onclick="showInfo('nauryz_extra')">23</td>
+                            <td class="holiday" onclick="showInfo('nauryz_extra')">24</td>
+                            <td class="holiday" onclick="showInfo('nauryz_extra')">25</td>
+                            <td>26</td>
+                            <td>27</td>
+                            <td>28</td>
+                            <td class="sunday" onclick="showInfo('sunday')">29</td>
+                        </tr>
+                        <tr>
+                            <td>30</td>
+                            <td>31</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cal-box cal-info">
+                <h4>Ақпарат:</h4>
+                <p id="holiday-text">Күнді таңдаңыз...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contacts">
+        <div class="footer-content">
+            <h3>Байланыс</h3>
+            <ul class="contact-info">
+                <li><i class="fa-solid fa-envelope"></i> Email: Janalhanbekzat@gmail.com</li>
+                <li><i class="fa-solid fa-phone"></i> Телефон: +7 700 666 9264 </li>
+                <li><i class="fa-brands fa-instagram"></i> Instagram: user_0000122333</li>
+            </ul>
+            <p>© 2026. Барлық құқық қорғалған.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showInfo(type) {
+            const textBox = document.getElementById('holiday-text');
+            textBox.style.color = "white";
+
+            if (type === 'sunday') {
+                textBox.innerHTML = "Бұл күн — Жексенбі.";
+            } else if (type === 'march8') {
+                textBox.innerHTML = "🌸 8 наурыз — Халықаралық әйелдер күні.";
+                textBox.style.color = "#63b3ed"; /* Жаңа дизайнға сай көкшіл түс */
+            } else if (type === 'march9') {
+                textBox.innerHTML = "8 наурыз мерекесіне байланысты қосымша демалыс күні.";
+            } else if (type === 'march22') {
+                textBox.innerHTML = "🌷 22 Наурыз — Ұлыстың ұлы күні, Наурыз мейрамы.";
+                textBox.style.color = "#63b3ed";
+            } else if (type === 'nauryz_extra') {
+                textBox.innerHTML = "Наурыз мерекесіне байланысты қосымша демалыс күндері.";
+            }
+        }
+
+        const pullChain = document.getElementById('pull-chain');
+        const body = document.body;
+        const lampContainer = document.getElementById('lampContainer');
+
+        pullChain.addEventListener('click', function (e) {
+            e.stopPropagation();
+            body.classList.toggle('dark-mode-active');
+            lampContainer.classList.toggle('lamp-off');
+        });
+    </script>
+
+</body>
+</html>

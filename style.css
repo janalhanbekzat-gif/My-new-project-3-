@@ -1,0 +1,631 @@
+/* =========================
+   1. Жалпы стильдер
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7f6; /* Таза, ашық сұр фон */
+    color: #2d3748; /* Көзге жағымды қою сұр мәтін */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   2. Header
+========================= */
+.site-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #2b6cb0; /* Кәсіби көк түс */
+}
+
+.menu {
+    display: flex;
+    gap: 32px;
+    margin-right: 80px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #4a5568;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: 0.3s;
+    position: relative;
+    z-index: 1100;
+}
+
+.menu a:hover {
+    color: #2b6cb0;
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #2b6cb0;
+    transition: 0.3s;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+/* =========================
+   3. Hero
+========================= */
+.hero {
+    width: 100%;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    background: linear-gradient(135deg, #2b6cb0, #1a365d); /* Заманауи градиент */
+    color: white;
+    padding: 40px;
+    border-radius: 24px;
+    border: none;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    align-items: center;
+}
+
+.card-left h1 {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.role {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #90cdf4; /* Ашық көкшіл акцент */
+    margin-bottom: 15px;
+}
+
+.desc {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: #e2e8f0;
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #ffffff;
+    color: #2b6cb0;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 12px;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    background: #ebf8ff;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.btn.outline {
+    background: transparent;
+    color: white;
+    border: 2px solid #90cdf4;
+    box-shadow: none;
+}
+
+.btn.outline:hover {
+    background: rgba(144, 205, 244, 0.15);
+}
+
+.avatar {
+    display: flex;
+    justify-content: center;
+}
+
+.avatar img {
+    width: 230px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 50%; /* Дөңгелек аватар кәсіби көрінеді */
+    border: 5px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================
+   4. About
+========================= */
+.about-section {
+    margin-top: 35px;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.about-section h2 {
+    color: #2b6cb0;
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    line-height: 1.8;
+    font-size: 1.05rem;
+    color: #4a5568;
+}
+
+/* =========================
+   5. Skills
+========================= */
+.skills {
+    margin-top: 35px;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.skills h2 {
+    color: #2b6cb0;
+    margin-bottom: 25px;
+}
+
+.skill-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.skill {
+    background: #ebf8ff;
+    color: #2b6cb0;
+    padding: 15px;
+    text-align: center;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+    border: 1px solid #bee3f8;
+}
+
+.skill:hover {
+    transform: translateY(-4px);
+    background: #3182ce;
+    color: white;
+    box-shadow: 0 6px 15px rgba(49, 130, 206, 0.2);
+}
+
+/* =========================
+   6. Projects
+========================= */
+.projects-section {
+    margin-top: 35px;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.projects-section h2 {
+    color: #2b6cb0;
+    margin-bottom: 25px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    background: #f8fafc;
+    border-left: 6px solid #3182ce;
+    border-radius: 16px;
+    padding: 25px;
+    transition: 0.3s;
+    border-top: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.project-card h3 {
+    margin-bottom: 12px;
+    color: #1a202c;
+    font-size: 1.2rem;
+}
+
+.project-card p {
+    line-height: 1.7;
+    color: #4a5568;
+}
+
+/* =========================
+   7. Calendar
+========================= */
+.calendar-section {
+    margin-top: 35px;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+    padding: 30px;
+    background: #1a202c; /* Қою дизайн, жақсы контраст үшін */
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.cal-box {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 16px;
+    min-height: 250px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cal-title,
+.cal-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.cal-title h3 {
+    font-size: 1.6rem;
+    line-height: 1.4;
+    color: #90cdf4;
+}
+
+.cal-info h4 {
+    margin-bottom: 15px;
+    color: #e2e8f0;
+}
+
+.cal-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.cal-table th,
+.cal-table td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.2s;
+}
+
+.cal-table th {
+    color: #a0aec0;
+    font-weight: 600;
+}
+
+.cal-table td:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.holiday {
+    background: #3182ce;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+}
+
+.sunday {
+    background: #4a5568;
+    color: #fc8181;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* =========================
+   8. Footer
+========================= */
+.site-footer {
+    background: #1a202c;
+    color: #cbd5e0;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 50px;
+    border-top: 4px solid #2b6cb0;
+}
+
+.footer-content h3 {
+    margin-bottom: 20px;
+    color: white;
+}
+
+.contact-info {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.contact-info li {
+    margin: 12px 0;
+    font-size: 1.05rem;
+}
+
+.contact-info i {
+    color: #63b3ed;
+    margin-right: 12px;
+    font-size: 1.2rem;
+}
+
+/* =========================
+   9. BLOG PAGE
+========================= */
+.blog-page {
+    background: #f4f7f6;
+}
+
+.blog-main {
+    width: 100%;
+    max-width: 900px; /* Блог үшін сәл жіңішке өлшем жақсырақ оқылады */
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.blog-hero {
+    background: linear-gradient(135deg, #2b6cb0, #1a365d);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 35px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.blog-hero h1 {
+    margin-bottom: 15px;
+    font-size: 2.2rem;
+}
+
+.blog-hero p {
+    line-height: 1.8;
+    color: #e2e8f0;
+    font-size: 1.1rem;
+}
+
+.blog-card {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-left: 6px solid #3182ce;
+}
+
+.blog-card h2 {
+    color: #1a202c;
+    margin-bottom: 12px;
+    font-size: 1.6rem;
+}
+
+.blog-card p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: #4a5568;
+    font-size: 1.05rem;
+}
+
+.blog-date {
+    color: #718096;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 20px !important;
+}
+
+.inner-section {
+    margin-top: 25px;
+    background: #f8fafc;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.inner-section h3 {
+    color: #2b6cb0;
+    margin-bottom: 15px;
+}
+
+.inner-section ul {
+    padding-left: 25px;
+    color: #4a5568;
+}
+
+.inner-section li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* =========================
+   10. Lamp
+========================= */
+.lamp-container {
+    position: fixed;
+    right: 40px;
+    top: 0;
+    z-index: 1001;
+}
+
+.lamp-wire {
+    width: 2px;
+    height: 60px;
+    background: #cbd5e0;
+    margin: 0 auto;
+}
+
+.lamp-body {
+    width: 60px;
+    height: 45px;
+    background: #ecc94b; /* Ашық сары жарық */
+    border-radius: 50% 50% 12% 12%;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(236, 201, 75, 0.7);
+    transition: 0.3s;
+}
+
+.lamp-switch {
+    width: 3px;
+    height: 45px;
+    background: #a0aec0;
+    position: absolute;
+    bottom: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+}
+
+.lamp-switch::after {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background: #718096;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0;
+    left: -4.5px;
+}
+
+.lamp-off .lamp-body {
+    background: #4a5568 !important;
+    border: 2px solid #718096;
+    box-shadow: none;
+}
+
+/* =========================
+   11. Dark overlay
+========================= */
+#dark-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.9); /* Қою түнгі режим */
+    z-index: 1000;
+    display: none;
+    pointer-events: none;
+}
+
+.dark-mode-active #dark-overlay {
+    display: block;
+}
+
+/* =========================
+   12. Responsive
+========================= */
+@media (max-width: 900px) {
+    .card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 30px;
+    }
+
+    .actions {
+        justify-content: center;
+    }
+
+    .calendar-section {
+        grid-template-columns: 1fr;
+    }
+
+    .menu {
+        margin-right: 90px;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .menu {
+        margin-right: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .card-left h1 {
+        font-size: 2rem;
+    }
+
+    .lamp-container {
+        right: 15px;
+        transform: scale(0.85);
+    }
+
+    .blog-hero h1 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero,
+    .blog-main {
+        padding: 0 15px;
+    }
+
+    .card,
+    .about-section,
+    .skills,
+    .projects-section,
+    .calendar-section,
+    .blog-card,
+    .blog-hero {
+        padding: 25px 20px;
+    }
+
+    .avatar img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .menu {
+        gap: 15px;
+    }
+
+    .menu a {
+        font-size: 0.95rem;
+    }
+}
